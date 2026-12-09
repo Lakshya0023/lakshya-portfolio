@@ -1,11 +1,15 @@
-import React, { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronRight, Code2, Command, Download, ExternalLink, Github, Linkedin, Mail, MapPin, Menu, MousePointer2, MoveUpRight, Play, Send, Shield, Sparkles, Terminal, Trophy, X } from 'lucide-react'
-import World from './World.jsx'
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { motion, AnimatePresence, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronRight, Code2, Command, Download, ExternalLink, Github, Linkedin, Mail, MapPin, Menu, MousePointer2, MoveUpRight, Play, Search, Send, Shield, Sparkles, Terminal, Trophy, X } from 'lucide-react'
 import { ProjectVisual } from './ProjectVisuals.jsx'
 import { personal, projects, projectFilters, highlights, skillGroups } from './data.js'
 
+// The 3D world (three.js) is the heaviest part of the site, so it loads in its own chunk
+// after the page text has already appeared.
+const World = React.lazy(() => import('./World.jsx'))
+
 const easing = [0.22, 1, 0.36, 1]
+const sectionLinks = [['About', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Achievements', '#achievements']]
 
 function Reveal({ children, delay = 0, className = '' }) {
   const reduceMotion = useReducedMotion()
@@ -23,9 +27,20 @@ function Logo({ onClick }) {
   </a>
 }
 
-function Navbar({ onExplore }) {
+function Navbar({ onExplore, onPalette }) {
   const [menu, setMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) setActiveSection(entry.target.id) })
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    ;['home', 'about', 'projects', 'skills', 'achievements', 'contact'].forEach(id => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 30)
     update(); window.addEventListener('scroll', update, { passive: true })
@@ -35,10 +50,11 @@ function Navbar({ onExplore }) {
     <div className="nav-inner container">
       <Logo onClick={() => setMenu(false)}/>
       <nav className={'nav-links ' + (menu ? 'is-open' : '')} aria-label="Main navigation">
-        {[['About', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Achievements', '#achievements']].map(([label, href]) => <a key={label} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+        {sectionLinks.map(([label, href]) => { const current = activeSection === href.slice(1); return <a key={label} href={href} className={current ? 'is-active' : ''} aria-current={current ? 'true' : undefined} onClick={() => setMenu(false)}>{label}</a> })}
+        <a className="mobile-contact" href={personal.resume} download onClick={() => setMenu(false)}>Download resume ↓</a>
         <a className="mobile-contact" href="#contact" onClick={() => setMenu(false)}>Get in touch ↗</a>
       </nav>
-      <div className="nav-actions"><button className="nav-world" onClick={() => { setMenu(false); onExplore() }}><span className="pulse-dot"/> Explore 3D world <ArrowUpRight size={15}/></button><button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={22}/> : <Menu size={22}/>}</button></div>
+      <div className="nav-actions"><button className="nav-cmdk" onClick={() => { setMenu(false); onPalette() }} aria-label="Open quick menu (Command K)" title="Quick menu (⌘K)"><Search size={14}/><kbd>⌘K</kbd></button><a className="nav-resume" href={personal.resume} download><Download size={14}/> Resume</a><button className="nav-world" onClick={() => { setMenu(false); onExplore() }}><span className="pulse-dot"/> Explore 3D world <ArrowUpRight size={15}/></button><button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={22}/> : <Menu size={22}/>}</button></div>
     </div>
   </header>
 }
@@ -80,7 +96,7 @@ function Hero({ exploring, onExplore, onCloseExplore, onProject }) {
     </div>
     <div className={'world-shell ' + (exploring ? 'world-shell-expanded' : '')}>
       <div className="world-sky"/><div className="world-sun"/><div className="world-vignette"/>
-      <WorldErrorBoundary onFallback={onCloseExplore}><World explore={exploring} onProject={onProject}/></WorldErrorBoundary>
+      <WorldErrorBoundary onFallback={onCloseExplore}><Suspense fallback={<div className="world-loading"><span className="pulse-dot"/> LOADING 3D WORLD</div>}><World explore={exploring} onProject={onProject}/></Suspense></WorldErrorBoundary>
       {!exploring && <div className="world-preview-label"><span className="preview-live"><i/> LIVE 3D EXPERIENCE</span><span>THE BUILDER'S UNIVERSE <ArrowUpRight size={14}/></span></div>}
       {exploring && <div className="world-hud">
         <div className="world-hud-top"><div className="world-hud-logo"><span className="hud-diamond">✳</span><strong>THE BUILDER'S UNIVERSE</strong><small>INTERACTIVE EXPERIENCE · V1.0</small></div><button className="world-close" onClick={onCloseExplore}><X size={17}/> EXIT WORLD <span>ESC</span></button></div>
@@ -96,6 +112,36 @@ function Ticker() {
   return <div className="ticker" aria-label="Solving real problems, building with purpose, thinking in systems, always curious"><div className="ticker-track">{[...list,...list].map((text,i)=><span key={i}>{text}<i>✳</i></span>)}</div></div>
 }
 
+function CountUp({ to }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const reduceMotion = useReducedMotion()
+  const [value, setValue] = useState(reduceMotion ? to : 0)
+  useEffect(() => {
+    if (!inView || reduceMotion) { if (reduceMotion) setValue(to); return }
+    let frame
+    const start = performance.now()
+    const tick = (now) => {
+      const t = Math.min((now - start) / 1100, 1)
+      setValue(Math.round(to * (1 - Math.pow(1 - t, 3))))
+      if (t < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [inView, to, reduceMotion])
+  return <span ref={ref}>{String(value).padStart(2, '0')}</span>
+}
+
+function Impact() {
+  const stats = [
+    { value: projects.length, label: 'Projects built', note: 'AI, cloud, security and full-stack systems' },
+    { value: projects.filter(p => p.live).length, label: 'Live demos', note: 'Deployed and ready to click through' },
+    { value: highlights.length, label: 'Hackathon recognitions', note: 'Including InnoHack 2.0 runner-up' },
+    { value: new Set(projects.flatMap(p => p.stack)).size, label: 'Technologies shipped', note: 'Across every featured project' },
+  ]
+  return <section className="impact container" aria-label="At a glance"><div className="impact-grid">{stats.map((stat, i) => <Reveal key={stat.label} delay={i * 0.05} className="impact-item"><span className="impact-index">0{i + 1} / AT A GLANCE</span><strong><CountUp to={stat.value}/></strong><span className="impact-label">{stat.label}</span><small>{stat.note}</small></Reveal>)}</div></section>
+}
+
 function About() {
   return <section id="about" className="about section-pad container"><SectionIntro number="01" overline="THE PERSON BEHIND THE CODE" title={<>More than <span className="serif-accent">just</span> code.</>} detail="A little context before the commits."/>
     <div className="about-layout">
@@ -108,10 +154,16 @@ function About() {
   </section>
 }
 
-function ProjectCard({ project, index }) {
-  return <Reveal className={'project-card project-'+project.id} delay={index%2 * 0.08}><article id={'project-'+project.id}>
+function spotlight(event) {
+  const rect = event.currentTarget.getBoundingClientRect()
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+}
+
+function ProjectCard({ project, index, featured = false }) {
+  return <Reveal className={'project-card project-'+project.id+(featured ? ' project-featured' : '')} delay={featured ? 0 : index%2 * 0.08}><article id={'project-'+project.id} onPointerMove={spotlight}>
     <div className="project-illustration"><ProjectVisual id={project.id}/><span className="project-category">{project.category}</span><span className="project-index">{project.number} / {String(projects.length).padStart(2, '0')}</span></div>
-    <div className="project-info"><div className="project-eyebrow"><span className="small-dot" style={{background:project.accent}}/>{project.eyebrow}</div><h3>{project.title}</h3><p className="project-tagline">{project.tagline}</p><p className="project-description">{project.description}</p><div className="project-stack">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div><div className="project-actions"><span className="project-stat"><span>✳</span> {project.stat}</span><div className="project-links">{project.live&&<a href={project.live} target="_blank" rel="noreferrer" aria-label={`View ${project.title} live demo`} title="Live demo"><ExternalLink size={19}/></a>}{project.github?<a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source on GitHub`} title="View source on GitHub"><Github size={19}/></a>:<span className="not-public">REPO COMING SOON</span>}</div></div></div>
+    <div className="project-info"><div className="project-eyebrow"><span className="small-dot" style={{background:project.accent}}/>{project.eyebrow}{featured && <span className="featured-badge">LATEST BUILD</span>}</div><h3>{project.title}</h3><p className="project-tagline">{project.tagline}</p><p className="project-description">{project.description}</p><div className="project-stack">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div><div className="project-actions"><span className="project-stat"><span>✳</span> {project.stat}</span><div className="project-links">{project.live&&<a className="project-btn project-btn-live" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the ${project.title} live demo`}><span className="live-dot"/>Live demo<ArrowUpRight size={14}/></a>}{project.github?<a className="project-btn" href={project.github} target="_blank" rel="noreferrer" aria-label={`View the ${project.title} source code on GitHub`}><Github size={14}/>Code</a>:<span className="not-public">REPO COMING SOON</span>}</div></div></div>
   </article></Reveal>
 }
 
@@ -125,9 +177,8 @@ function Projects() {
       <div className="project-filters">{projectFilters.map(filter => <button key={filter.id} className={'project-filter ' + (activeFilter === filter.id ? 'is-active' : '')} aria-pressed={activeFilter === filter.id} onClick={()=>setActiveFilter(filter.id)}>{filter.label}<span>{String(filter.id === 'all' ? projects.length : projects.filter(p=>p.filter===filter.id).length).padStart(2, '0')}</span></button>)}</div>
       <span className="filter-count" aria-live="polite">SHOWING {String(visibleProjects.length).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span>
     </div>
-    <div className="project-grid" aria-live="polite">{visibleProjects.map((p,i)=><ProjectCard key={p.id} project={p} index={i}/>)}</div>
+    <div className="project-grid" aria-live="polite">{visibleProjects.map((p,i)=><ProjectCard key={p.id} project={p} index={i} featured={activeFilter === 'all' && Boolean(p.featured)}/>)}</div>
     <Reveal className="projects-end"><p>FROM EXPERIMENTS TO SYSTEMS — ALWAYS BUILDING WHAT'S NEXT.</p><a href={personal.github} target="_blank" rel="noreferrer">EXPLORE MY GITHUB REPOSITORIES <ArrowUpRight size={18}/></a></Reveal>
-    <div className="repo-note"><span className="repo-note-spark">✳</span><p><strong>A NOTE ABOUT THE ARCHIVE:</strong> Each featured project has a GitHub source link. The GitHub profile README and the empty <a href="https://github.com/Lakshya0023/DATABASE_PROJECT" target="_blank" rel="noreferrer">DATABASE_PROJECT ↗</a> repository aren't listed as separate finished projects.</p></div>
   </div></section>
 }
 
@@ -151,8 +202,60 @@ function Footer() {
   return <footer className="footer"><div className="container"><div className="footer-top"><a href="#home" className="footer-brand">LG<span>✳</span></a><p>CREATING THE FUTURE,<br/>ONE COMMIT AT A TIME.</p><div className="footer-links"><a href={personal.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={14}/></a><a href={personal.linkedin} target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={14}/></a><a href={personal.resume} download>RESUME <ArrowUpRight size={14}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} LAKSHYA GUPTA. MADE WITH CURIOSITY.</span><span>DESIGNED & BUILT BY ME <span>✳</span> IN INDIA</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
 }
 
+function CommandPalette({ open, onClose, onExplore }) {
+  const [query, setQuery] = useState('')
+  const [active, setActive] = useState(0)
+  const inputRef = useRef(null)
+  const listRef = useRef(null)
+  const scrollTo = (selector, block = 'start') => () => document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth', block })
+  const openLink = (url) => () => window.open(url, '_blank', 'noopener,noreferrer')
+  const commands = useMemo(() => [
+    ...[['About me', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Achievements', '#achievements'], ['Contact', '#contact']]
+      .map(([label, hash]) => ({ group: 'Jump to', label, icon: ArrowDownRight, run: scrollTo(hash) })),
+    ...projects.map(p => ({ group: 'Projects', label: p.title, hint: p.category, icon: Code2, run: scrollTo('#project-' + p.id, 'center') })),
+    ...projects.filter(p => p.live).map(p => ({ group: 'Live demos', label: `${p.title} live demo`, hint: 'opens in new tab', icon: ExternalLink, run: openLink(p.live) })),
+    { group: 'Contact & links', label: 'Download resume', hint: 'PDF', icon: Download, run: () => { const a = document.createElement('a'); a.href = personal.resume; a.download = ''; a.click() } },
+    { group: 'Contact & links', label: 'Copy email address', hint: personal.email, icon: Mail, run: () => navigator.clipboard?.writeText(personal.email) },
+    { group: 'Contact & links', label: 'GitHub profile', icon: Github, run: openLink(personal.github) },
+    { group: 'Contact & links', label: 'LinkedIn profile', icon: Linkedin, run: openLink(personal.linkedin) },
+    { group: 'Explore', label: 'Enter the 3D world', icon: Play, run: onExplore },
+  ], [onExplore])
+  const q = query.trim().toLowerCase()
+  const results = q ? commands.filter(c => `${c.label} ${c.hint || ''} ${c.group}`.toLowerCase().includes(q)) : commands
+  useEffect(() => { if (open) { setQuery(''); setActive(0); requestAnimationFrame(() => inputRef.current?.focus()) } }, [open])
+  useEffect(() => { setActive(0) }, [query])
+  useEffect(() => { listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }) }, [active])
+  const run = (command) => { onClose(); setTimeout(command.run, 80) }
+  const onKeyDown = (event) => {
+    if (event.key === 'ArrowDown') { event.preventDefault(); setActive(a => Math.min(a + 1, results.length - 1)) }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); setActive(a => Math.max(a - 1, 0)) }
+    else if (event.key === 'Enter' && results[active]) { event.preventDefault(); run(results[active]) }
+    else if (event.key === 'Escape') { event.preventDefault(); onClose() }
+  }
+  return <AnimatePresence>{open && <motion.div className="cmdk-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+    <motion.div className="cmdk" role="dialog" aria-modal="true" aria-label="Quick menu" onMouseDown={e => e.stopPropagation()} initial={{ opacity: 0, y: -14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }} transition={{ duration: 0.22, ease: easing }}>
+      <div className="cmdk-search"><Search size={17}/><input ref={inputRef} value={query} onChange={e => setQuery(e.target.value)} onKeyDown={onKeyDown} placeholder="Search projects, sections, links…" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-activedescendant={results[active] ? `cmdk-${active}` : undefined} aria-label="Search the quick menu"/><kbd>ESC</kbd></div>
+      <ul id="cmdk-list" role="listbox" className="cmdk-list" ref={listRef}>
+        {results.length === 0 && <li className="cmdk-empty">No results for “{query}”</li>}
+        {results.map((command, i) => { const Icon = command.icon; const showGroup = i === 0 || results[i - 1].group !== command.group; return <React.Fragment key={command.group + command.label}>
+          {showGroup && <li className="cmdk-group" role="presentation">{command.group}</li>}
+          <li id={`cmdk-${i}`} role="option" aria-selected={i === active} className={'cmdk-item' + (i === active ? ' is-active' : '')} onMouseMove={() => setActive(i)} onClick={() => run(command)}><Icon size={16}/><span>{command.label}</span>{command.hint && <small>{command.hint}</small>}<ArrowRight size={14} className="cmdk-enter"/></li>
+        </React.Fragment> })}
+      </ul>
+      <div className="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>⌘</kbd><kbd>K</kbd> toggle anywhere</span></div>
+    </motion.div>
+  </motion.div>}</AnimatePresence>
+}
+
 export default function App() {
   const [exploring, setExploring] = useState(false)
+  const [palette, setPalette] = useState(false)
+  useEffect(() => {
+    const toggle = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette(open => !open) } }
+    window.addEventListener('keydown', toggle)
+    return () => window.removeEventListener('keydown', toggle)
+  }, [])
+  const explore = React.useCallback(() => setExploring(true), [])
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness:100, damping:30, restDelta:0.001 })
   useEffect(() => {
@@ -165,8 +268,9 @@ export default function App() {
   return <>
     <motion.div className="scroll-progress" style={{ scaleX }} />
     <a className="skip-link" href="#projects">Skip to projects</a>
-    <Navbar onExplore={()=>setExploring(true)}/>
-    <main><Hero exploring={exploring} onExplore={()=>setExploring(true)} onCloseExplore={()=>setExploring(false)} onProject={openProject}/><Ticker/><About/><Projects/><Skills/><Achievements/><Contact/></main>
+    <Navbar onExplore={explore} onPalette={()=>setPalette(true)}/>
+    <CommandPalette open={palette} onClose={()=>setPalette(false)} onExplore={explore}/>
+    <main><Hero exploring={exploring} onExplore={explore} onCloseExplore={()=>setExploring(false)} onProject={openProject}/><Ticker/><Impact/><About/><Projects/><Skills/><Achievements/><Contact/></main>
     <Footer/>
   </>
 }

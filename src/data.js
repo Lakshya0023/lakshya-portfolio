@@ -11,9 +11,8 @@ export const personal = {
   graduation: '2029',
 }
 
-// Seven featured projects, each with a public GitHub repository.
-// Non-project GitHub repositories (your profile README and the currently empty DATABASE_PROJECT)
-// are not presented as completed builds.
+// Featured projects, each with a public GitHub repository. `featured: true` shows a project
+// as the wide card at the top of the list when "All projects" is selected.
 export const projects = [
   {
     number: '01',
@@ -26,6 +25,7 @@ export const projects = [
     github: 'https://github.com/Lakshya0023/PatchPilot',
     live: 'https://patch-pilot-two.vercel.app/',
     accent: '#ff9ca1',
+    featured: true,
     stat: 'AI review · CVE scan · CVSS triage',
     category: 'SECURITY',
     filter: 'security',
@@ -68,6 +68,7 @@ export const projects = [
     description: 'A policy-gated Kubernetes SRE agent that detects unhealthy workloads, analyzes logs and events, recommends fixes, and checks recovery.',
     stack: ['Kubernetes', 'Python', 'LangGraph', 'Ollama', 'Docker'],
     github: 'https://github.com/Lakshya0023/KUBERNETES-AUTO-HEALING-AI-DEVOPS--AGENT',
+    live: 'https://kubernetes-auto-healing-ai-devops-a.vercel.app/',
     accent: '#afa6ff',
     stat: 'Detect → Diagnose → Heal',
     category: 'DEVOPS',
@@ -97,6 +98,7 @@ export const projects = [
     description: 'A digital land-registry platform with interactive parcel maps, grievance tracking, flexible CSV ingestion, and ML-powered land-value forecasts.',
     stack: ['Flask', 'Python', 'SQLite', 'D3.js', 'scikit-learn'],
     github: 'https://github.com/Lakshya0023/DEBUGGERS_INNOHACK',
+    live: 'https://debuggers-innohack.vercel.app/',
     accent: '#ffb39b',
     stat: 'InnoHack 2.0 · 2nd Runner-Up',
     category: 'FULL-STACK',
@@ -111,6 +113,7 @@ export const projects = [
     description: 'A PCAP-based network threat monitor detecting port scans, brute-force patterns, and traffic anomalies in a React security dashboard.',
     stack: ['Scapy', 'FastAPI', 'Isolation Forest', 'React', 'SQLite'],
     github: 'https://github.com/Lakshya0023/NETWORK-INTRUSION-AI-BASED-THREAT-DETECTION-SYSTEM',
+    live: 'https://network-intrusion-ai-based-threat-d.vercel.app/',
     accent: '#8ce4ef',
     stat: 'Threats · Alerts · Analytics',
     category: 'SECURITY',
