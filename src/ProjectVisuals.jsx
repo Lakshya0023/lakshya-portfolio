@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity, ArrowDownRight, Cpu, ShieldCheck, Zap, Box, MapPin, TerminalSquare, Wrench, Package, Truck, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { Activity, ArrowDownRight, Cpu, ShieldCheck, Zap, Box, MapPin, TerminalSquare, Wrench, Package, Truck, AlertTriangle, CheckCircle2, ShieldAlert, GitBranch, Lock } from 'lucide-react'
 
 export function ProjectVisual({ id }) {
   switch (id) {
@@ -9,6 +9,7 @@ export function ProjectVisual({ id }) {
     case 'kubernetes': return <KubernetesVisual />
     case 'bhoomiseva': return <BhoomiVisual />
     case 'nids': return <NidsVisual />
+    case 'patchpilot': return <PatchPilotVisual />
     default: return null
   }
 }
@@ -103,5 +104,21 @@ function WarehouseVisual() {
     <div className="warehouse-kpis"><div><small>WAREHOUSES</small><strong>04</strong><span>Multi-location</span></div><div><small>STOCK HEALTH</small><strong>GOOD</strong><span>Inventory overview</span></div><div><small>SHIPMENTS</small><strong>↑ 24</strong><span>Example data</span></div></div>
     <div className="warehouse-data"><div className="warehouse-chart"><div className="warehouse-chart-heading"><strong>STOCK DISTRIBUTION</strong><span>MONTHLY VIEW</span></div><div className="warehouse-bars">{bars.map((value,i)=><span key={i}><i style={{height:value+'%'}}/><small>{['JA','FE','MR','AP','MY','JN','JL','AU'][i]}</small></span>)}</div></div><div className="warehouse-pipeline"><strong>ORDER FLOW</strong><div><span className="pipe-node"><Package size={18}/></span><i/><span className="pipe-node active"><Truck size={18}/></span><i/><span className="pipe-node"><CheckCircle2 size={18}/></span></div><small>ORDER → SHIPMENT → DELIVERED</small></div></div>
     <div className="warehouse-footer"><span><i/> SYNCHRONIZED INVENTORY</span><span>ILLUSTRATIVE UI</span></div>
+  </div>
+}
+
+function PatchPilotVisual() {
+  const severity = [['CRITICAL', 2, '#ff8f97', 22], ['HIGH', 5, '#ffc08f', 55], ['MEDIUM', 9, '#f3df8f', 100], ['LOW', 6, '#a9dcb1', 66]]
+  const findings = [
+    ['CRITICAL', '9.8', '#ff8f97', 'SQL injection in query builder', 'api/users.ts:42', 'CWE-89'],
+    ['HIGH', '7.2', '#ffc08f', 'lodash < 4.17.21 (command injection)', 'package-lock.json', 'CVE-2021-23337'],
+    ['MEDIUM', '6.1', '#f3df8f', 'Reflected XSS in search page', 'app/search/page.tsx:18', 'CWE-79'],
+  ]
+  return <div className="visual-screen visual-patchpilot">
+    <VisualTopline name="PATCHPILOT / VULNERABILITY SCAN" icon={ShieldAlert}/>
+    <div className="pp-scan"><span><GitBranch size={12}/> demo-org/web-app · main</span><span className="pp-progress"><i/></span><span className="pp-done">SCAN COMPLETE ✓</span></div>
+    <div className="pp-severity">{severity.map(([label, count, color, width]) => <div key={label} style={{'--sev': color, '--w': width + '%'}}><small>{label}</small><strong style={{color}}>{String(count).padStart(2, '0')}</strong><i/></div>)}</div>
+    <div className="pp-findings">{findings.map(([sev, score, color, title, location, id]) => <div key={id} className="pp-row" style={{'--sev': color}}><span className="pp-badge">{sev}</span><b>{score}</b><span className="pp-title">{title}<small>{location}</small></span><code>{id}</code></div>)}</div>
+    <div className="pp-footer"><span><Lock size={12}/> RBAC · ROW LEVEL SECURITY · AUDIT LOG</span><span>ILLUSTRATIVE UI</span></div>
   </div>
 }

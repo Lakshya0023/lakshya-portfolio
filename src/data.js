@@ -11,7 +11,7 @@ export const personal = {
   graduation: '2029',
 }
 
-// Five public GitHub projects + NIDS (from your resume; public repository not found).
+// Seven featured projects, each with a public GitHub repository.
 // Non-project GitHub repositories (your profile README and the currently empty DATABASE_PROJECT)
 // are not presented as completed builds.
 export const projects = [
@@ -98,6 +98,21 @@ export const projects = [
     github: 'https://github.com/Lakshya0023/NETWORK-INTRUSION-AI-BASED-THREAT-DETECTION-SYSTEM',
     accent: '#8ce4ef',
     stat: 'Threats · Alerts · Analytics',
+    category: 'SECURITY',
+    filter: 'security',
+  },
+  {
+    number: '07',
+    id: 'patchpilot',
+    title: 'PatchPilot',
+    eyebrow: 'CYBERSECURITY / AI CODE REVIEW',
+    tagline: 'Find every flaw before they do.',
+    description: 'An AI vulnerability management platform that reviews GitHub repos, checks dependencies against OSV.dev CVEs, ranks findings by CVSS v3.1, and tracks every fix.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Groq', 'OSV.dev'],
+    github: 'https://github.com/Lakshya0023/PatchPilot',
+    live: 'https://patch-pilot-two.vercel.app/',
+    accent: '#ff9ca1',
+    stat: 'AI review · CVE scan · CVSS triage',
     category: 'SECURITY',
     filter: 'security',
   },

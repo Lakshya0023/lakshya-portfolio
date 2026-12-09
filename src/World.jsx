@@ -23,6 +23,7 @@ const landmarks = [
   { id: 'bhoomiseva', label: 'BHOOMISEVA', sub: 'FULL STACK', color: '#ffb39b', position: [-3.8, 2.2, 8] },
   { id: 'warehouse', label: 'WAREHOUSE OS', sub: 'FULL STACK', color: '#8cdecd', position: [3.8, 2.2, 11] },
   { id: 'nids', label: 'NIDS', sub: 'SECURITY', color: '#8ce4ef', position: [3.8, 2.2, 19] },
+  { id: 'patchpilot', label: 'PATCHPILOT', sub: 'SECURITY', color: '#ff9ca1', position: [-3.8, 2.2, 18] },
 ]
 
 function Building({ item, i }) {

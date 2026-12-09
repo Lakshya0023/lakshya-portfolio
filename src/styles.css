@@ -61,3 +61,30 @@
 @media(max-width:830px){.project-filter-bar{align-items:flex-start}.filter-count{margin:0 0 2px}.warehouse-pipeline{gap:12px}.pipe-node{width:25px;height:25px}.pipe-node svg{width:14px}.maintenance-heading{margin-top:10px}}
 @media(max-width:620px){.project-filter{font-size:9px;padding:10px 12px;gap:6px}.project-filters{gap:7px}.project-filter-bar{gap:12px}.repo-note{padding:14px}.maintenance-body{margin-top:8px}.maintenance-heading{margin-top:10px}.maintenance-machine{min-height:105px}.warehouse-pipeline{gap:12px}}
 @media(max-width:390px){.warehouse-live{font-size:6px}.warehouse-bars{gap:4px}.machine-core{width:59px;height:59px}.machine-core svg{width:37px}.maintenance-diagnostics{padding:7px;gap:5px}.maintenance-risk strong{font-size:13px}}
+
+/* PatchPilot vulnerability scan illustration */
+.visual-patchpilot{background:radial-gradient(circle at 78% 18%,#4b2a34,#1f1b22 62%);color:#f6e7e8;display:flex;flex-direction:column}
+.visual-patchpilot .visual-topline{color:#f1c3c6}
+.pp-scan{display:flex;align-items:center;gap:10px;margin-top:13px;border:1px solid #ff9ca133;border-radius:4px;padding:8px 10px;font:500 8px var(--mono);color:#d9bfc2;letter-spacing:.06em}
+.pp-scan>span:first-child{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pp-progress{flex:1;height:3px;min-width:24px;background:#ffffff18;border-radius:3px;overflow:hidden}
+.pp-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff9ca1,#d7ff83);transform-origin:left;animation:pp-scan 3.4s ease-out infinite}
+@keyframes pp-scan{from{transform:scaleX(0)}70%,to{transform:scaleX(1)}}
+.pp-done{color:#c8ff9c;white-space:nowrap}
+.pp-severity{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}
+.pp-severity>div{display:flex;flex-direction:column;gap:5px;border:1px solid #ffffff14;background:#ffffff08;border-radius:5px;padding:8px 9px;min-width:0}
+.pp-severity small{font:500 7px var(--mono);letter-spacing:.08em;color:#bfa9ad}
+.pp-severity strong{font:600 20px var(--display);letter-spacing:-.05em;line-height:1}
+.pp-severity i{display:block;height:3px;border-radius:2px;background:var(--sev);width:var(--w)}
+.pp-findings{display:flex;flex-direction:column;gap:6px;margin-top:11px;min-height:0;overflow:hidden}
+.pp-row{display:grid;grid-template-columns:54px 22px minmax(0,1fr) auto;align-items:center;gap:9px;padding:6px 9px;border-radius:4px;background:#ffffff0b;border-left:2px solid var(--sev);font:500 8px var(--mono)}
+.pp-badge{color:var(--sev);letter-spacing:.06em}
+.pp-row b{font:700 12px var(--display);color:#fff}
+.pp-title{display:flex;flex-direction:column;gap:2px;font:500 10px var(--body);color:#f3e3e4;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-title small{font:400 8px var(--mono);color:#a99598;overflow:hidden;text-overflow:ellipsis}
+.pp-row code{font:500 8px var(--mono);color:#d2bcbf;border:1px solid #ffffff1c;border-radius:3px;padding:3px 5px;white-space:nowrap}
+.pp-footer{display:flex;justify-content:space-between;gap:9px;margin-top:auto;padding-top:8px;font:500 8px var(--mono);color:#bfa4a8;white-space:nowrap}
+.pp-footer>span{display:flex;align-items:center;gap:7px}
+@media(max-width:1100px){.pp-row code{display:none}.pp-severity strong{font-size:17px}}
+@media(max-width:620px){.pp-row:nth-child(3){display:none}.pp-scan{margin-top:9px;padding:6px 9px}.pp-severity,.pp-findings{margin-top:8px}.pp-row{padding:5px 8px}.pp-footer>span:last-child{display:none}}
+@media(max-width:390px){.pp-scan>span:first-child{display:none}.pp-severity{gap:5px}.pp-severity>div{padding:6px}.pp-severity small{font-size:6px}}
