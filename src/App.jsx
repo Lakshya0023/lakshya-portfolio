@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronRight, Code2, Command, Download, ExternalLink, Github, Linkedin, Mail, MapPin, Menu, MousePointer2, MoveUpRight, Play, Search, Send, Shield, Sparkles, Terminal, Trophy, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronRight, Code2, Command, Download, ExternalLink, Github, Globe, Linkedin, Mail, MapPin, Menu, MousePointer2, MoveUpRight, Play, Search, Send, Shield, Sparkles, Terminal, Trophy, X } from 'lucide-react'
 import { ProjectVisual } from './ProjectVisuals.jsx'
 import { personal, projects, projectFilters, highlights, skillGroups } from './data.js'
 
@@ -136,7 +136,7 @@ function Impact() {
   const stats = [
     { value: projects.length, label: 'Projects built', note: 'AI, cloud, security and full-stack systems' },
     { value: projects.filter(p => p.live).length, label: 'Live demos', note: 'Deployed and ready to click through' },
-    { value: highlights.length, label: 'Hackathon recognitions', note: 'Including InnoHack 2.0 runner-up' },
+    { value: highlights.length, label: 'Hackathon recognitions', note: 'Top 9% globally on HackerRank, InnoHack 2.0 runner-up' },
     { value: new Set(projects.flatMap(p => p.stack)).size, label: 'Technologies shipped', note: 'Across every featured project' },
   ]
   return <section className="impact container" aria-label="At a glance"><div className="impact-grid">{stats.map((stat, i) => <Reveal key={stat.label} delay={i * 0.05} className="impact-item"><span className="impact-index">0{i + 1} / AT A GLANCE</span><strong><CountUp to={stat.value}/></strong><span className="impact-label">{stat.label}</span><small>{stat.note}</small></Reveal>)}</div></section>
@@ -188,8 +188,46 @@ function Skills() {
   </section>
 }
 
+const pad = n => String(n).padStart(2, '0')
+
+// Wide card for the biggest result: headline on the left, rank stats and a bar showing where
+// the team finished in the whole field on the right.
+function FeaturedAchievement({ item, label }) {
+  const reduceMotion = useReducedMotion()
+  const marker = Math.min(item.placed / item.field, 1) * 100
+  const cutoff = Math.ceil(marker)
+  const field = item.field.toLocaleString('en-US')
+  return <Reveal className="achievement-featured"><article id="achievement-featured">
+    <div className="achievement-featured-main">
+      <div className="achievement-top"><Trophy size={20}/><span>{label}</span></div>
+      <span className="achievement-scope"><Globe size={13}/> {item.scope}</span>
+      <div className="achievement-rank">{item.rank}<small>{item.suffix}</small></div>
+      <div className="achievement-bottom"><strong>{item.title}</strong><span>{item.description}</span></div>
+    </div>
+    <div className="achievement-featured-data">
+      <dl className="achievement-stats">
+        <div><dt>FINAL RANK</dt><dd>#{item.placed}</dd></div>
+        <div><dt>TEAMS COMPETING</dt><dd>{field}+</dd></div>
+        <div><dt>TEAMS OUTRANKED</dt><dd>{(item.field - item.placed).toLocaleString('en-US')}+</dd></div>
+      </dl>
+      {item.note && <p className="achievement-featured-note">{item.note.split('*').map((part, i) => i % 2 ? <em key={i}>{part}</em> : part)}</p>}
+      <figure className="rank-bar">
+        <div className="rank-bar-track" role="img" aria-label={`Ranked ${item.placed} of ${field}+ teams, inside the top ${cutoff}%`}>
+          <motion.span className="rank-bar-zone" style={{ width: cutoff + '%' }} initial={reduceMotion ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3, ease: easing }}/>
+          <span className="rank-bar-marker" style={{ left: marker + '%' }}><b>#{item.placed}</b></span>
+        </div>
+        <figcaption className="rank-bar-scale"><span>#1</span><span><i/>TOP {cutoff}% OF THE FIELD</span><span>#{field}+</span></figcaption>
+      </figure>
+    </div>
+  </article></Reveal>
+}
+
 function Achievements() {
-  return <section id="achievements" className="achievements section-pad"><div className="container"><SectionIntro number="04" overline="MILESTONES & MOMENTS" title={<>Made to <span className="serif-accent">compete.</span></>} detail="Good ideas get better when you put them to the test."/><div className="achievement-grid">{highlights.map((item,i)=><Reveal key={item.title} delay={i*.06} className="achievement-item"><div className="achievement-top"><Trophy size={20}/><span>0{i+1} / 04</span></div><div className="achievement-rank">{item.rank}<small>{item.suffix}</small></div><div className="achievement-bottom"><strong>{item.title}</strong><span>{item.description}</span></div></Reveal>)}</div><Reveal className="journey-band"><div className="journey-icon"><Sparkles size={21}/></div><div><span>CURRENT CHAPTER</span><h3>McKinsey Forward <em>· Forward Learner</em></h3><p>Developing structured problem-solving, communication, and analytical thinking through guided learning.</p></div><span className="journey-date">SEP 2026 — PRESENT</span></Reveal></div></section>
+  const featured = highlights.find(item => item.featured)
+  const others = highlights.filter(item => item !== featured)
+  const total = pad(highlights.length)
+  const offset = featured ? 2 : 1
+  return <section id="achievements" className="achievements section-pad"><div className="container"><SectionIntro number="04" overline="MILESTONES & MOMENTS" title={<>Made to <span className="serif-accent">compete.</span></>} detail="Good ideas get better when you put them to the test."/>{featured && <FeaturedAchievement item={featured} label={`01 / ${total}`}/>}<div className="achievement-grid">{others.map((item,i)=><Reveal key={item.title} delay={i*.06} className="achievement-item"><div className="achievement-top"><Trophy size={20}/><span>{pad(i + offset)} / {total}</span></div><div className="achievement-rank">{item.rank}<small>{item.suffix}</small></div><div className="achievement-bottom"><strong>{item.title}</strong><span>{item.description}</span></div></Reveal>)}</div><Reveal className="journey-band"><div className="journey-icon"><Sparkles size={21}/></div><div><span>CURRENT CHAPTER</span><h3>McKinsey Forward <em>· Forward Learner</em></h3><p>Developing structured problem-solving, communication, and analytical thinking through guided learning.</p></div><span className="journey-date">SEP 2026 — PRESENT</span></Reveal></div></section>
 }
 
 function Contact() {
@@ -213,6 +251,7 @@ function CommandPalette({ open, onClose, onExplore }) {
     ...[['About me', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Achievements', '#achievements'], ['Contact', '#contact']]
       .map(([label, hash]) => ({ group: 'Jump to', label, icon: ArrowDownRight, run: scrollTo(hash) })),
     ...projects.map(p => ({ group: 'Projects', label: p.title, hint: p.category, icon: Code2, run: scrollTo('#project-' + p.id, 'center') })),
+    ...highlights.filter(h => h.featured).map(h => ({ group: 'Achievements', label: h.title, hint: `${h.rank} ${h.suffix}`, icon: Trophy, run: scrollTo('#achievement-featured', 'center') })),
     ...projects.filter(p => p.live).map(p => ({ group: 'Live demos', label: `${p.title} live demo`, hint: 'opens in new tab', icon: ExternalLink, run: openLink(p.live) })),
     { group: 'Contact & links', label: 'Download resume', hint: 'PDF', icon: Download, run: () => { const a = document.createElement('a'); a.href = personal.resume; a.download = ''; a.click() } },
     { group: 'Contact & links', label: 'Copy email address', hint: personal.email, icon: Mail, run: () => navigator.clipboard?.writeText(personal.email) },

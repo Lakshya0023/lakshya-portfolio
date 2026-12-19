@@ -136,7 +136,20 @@ export const skillGroups = [
   { number: '04', name: 'Data & Fundamentals', items: ['PostgreSQL', 'MySQL', 'SQLite', 'DSA', 'DBMS', 'Computer Networks'] },
 ]
 
+// `featured: true` shows a highlight as the wide card above the others. A featured highlight
+// also needs `placed` (your rank) and `field` (number of teams): they drive its rank bar.
 export const highlights = [
+  {
+    rank: 'TOP 9%',
+    suffix: 'GLOBALLY',
+    title: 'HackerRank Hackathon',
+    description: 'Ranked #428 out of 5,000+ teams competing worldwide, finishing in the top 9% of the global field.',
+    scope: 'GLOBAL · ONLINE',
+    note: 'Finished ahead of *more than 9 in 10* teams worldwide.', // *text* is shown in italics
+    placed: 428,
+    field: 5000,
+    featured: true,
+  },
   { rank: '02', suffix: 'nd RUNNER-UP', title: 'InnoHack 2.0', description: 'BhoomiSeva · Team DEBUGGERS' },
   { rank: 'TOP 15', suffix: 'FINALIST', title: 'WeHack 5.0', description: 'Hackathon finalist team' },
   { rank: 'TOP 15', suffix: 'FINALIST', title: 'VinHack', description: 'Hackathon finalist team' },
