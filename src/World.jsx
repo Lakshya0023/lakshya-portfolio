@@ -17,6 +17,7 @@ const buildings = [
 ]
 
 const landmarks = [
+  { id: 'kavach', label: 'KAVACH AI', sub: 'SECURITY', color: '#9db8ff', position: [-3.8, 2.2, -4] },
   { id: 'gridsense', label: 'GRIDSENSE', sub: 'AI / ML', color: '#d4ff83', position: [-3.8, 2.2, -14] },
   { id: 'maintenance', label: 'MAINTENANCE AI', sub: 'INDUSTRIAL AI', color: '#ffc785', position: [3.8, 2.2, -20] },
   { id: 'kubernetes', label: 'AI DEVOPS', sub: 'CLOUD', color: '#b6a7ff', position: [3.8, 2.2, -3] },

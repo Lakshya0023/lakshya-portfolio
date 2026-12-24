@@ -7,7 +7,7 @@ An animated, responsive developer portfolio featuring an explorable **3D city wo
 - React 18 + Vite
 - Three.js via React Three Fiber and Drei (low-poly 3D city)
 - Framer Motion scroll/section animations
-- Six project dashboard illustrations: GridSense, AI Maintenance Copilot, Kubernetes Auto-Healing, Warehouse & Supply Chain, BhoomiSeva, and NIDS
+- Eight project dashboard illustrations: Kavach AI, PatchPilot, GridSense, AI Maintenance Copilot, Kubernetes Auto-Healing, Warehouse & Supply Chain, BhoomiSeva, and NIDS
 - Responsive design, mobile movement controls, keyboard navigation and motion-reduction support
 - Resume PDF in `public/`
 - GitHub Pages deployment workflow (`.github/workflows/deploy.yml`)
@@ -38,13 +38,13 @@ npm run dev
 
 ## Customize content
 
-- `src/data.js`: name, GitHub, LinkedIn, email, six project descriptions, repository links, filters, and skills.
+- `src/data.js`: name, GitHub, LinkedIn, email, project descriptions, repository links, filters, and skills.
 - `src/App.jsx`: section content, layouts, and interactions.
 - `src/styles.css`: typography, colors, breakpoints, and animations.
 - `src/World.jsx`: 3D scene and controls.
 - `public/Lakshya_Gupta_Resume.pdf`: replace with an updated resume PDF when needed.
 
-**Note:** The NIDS repository link is intentionally not supplied until a public repo is confirmed. The profile README and empty `DATABASE_PROJECT` repository are not shown as standalone build cards. The sample project charts/screens in the portfolio are *illustrative visual designs*, not real-time connections to your projects. Review metrics/claims in the content before publishing.
+**Note:** The profile README and empty `DATABASE_PROJECT` repository are not shown as standalone build cards. The sample project charts/screens in the portfolio are *illustrative visual designs*, not real-time connections to your projects. Review metrics/claims in the content before publishing.
 
 ## Build the production version
 

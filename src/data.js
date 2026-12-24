@@ -16,6 +16,22 @@ export const personal = {
 export const projects = [
   {
     number: '01',
+    id: 'kavach',
+    title: 'Kavach AI',
+    eyebrow: 'CYBERSECURITY / LLM PRIVACY',
+    tagline: 'Use any LLM. Keep your data private.',
+    description: 'A privacy gateway for LLMs. It finds names, phone numbers, Aadhaar, PAN and card numbers in a prompt, swaps them for tokens before the AI sees it, restores them in the reply, and keeps a tamper-evident audit log.',
+    stack: ['Python', 'FastAPI', 'spaCy', 'Fernet', 'JavaScript'],
+    github: 'https://github.com/Lakshya0023/KavachAI',
+    live: 'https://kavachai-smoky.vercel.app/',
+    accent: '#9db8ff',
+    featured: true,
+    stat: '7 data types · 155 passing tests',
+    category: 'SECURITY',
+    filter: 'security',
+  },
+  {
+    number: '02',
     id: 'patchpilot',
     title: 'PatchPilot',
     eyebrow: 'CYBERSECURITY / AI CODE REVIEW',
@@ -25,13 +41,12 @@ export const projects = [
     github: 'https://github.com/Lakshya0023/PatchPilot',
     live: 'https://patch-pilot-two.vercel.app/',
     accent: '#ff9ca1',
-    featured: true,
     stat: 'AI review · CVE scan · CVSS triage',
     category: 'SECURITY',
     filter: 'security',
   },
   {
-    number: '02',
+    number: '03',
     id: 'gridsense',
     title: 'GridSense',
     eyebrow: 'AI / GRAPH NEURAL NETWORKS',
@@ -46,7 +61,7 @@ export const projects = [
     filter: 'ai',
   },
   {
-    number: '03',
+    number: '04',
     id: 'maintenance',
     title: 'AI Maintenance Copilot',
     eyebrow: 'INDUSTRIAL AI / AGENTIC WORKFLOWS',
@@ -60,7 +75,7 @@ export const projects = [
     filter: 'ai',
   },
   {
-    number: '04',
+    number: '05',
     id: 'kubernetes',
     title: 'Auto-Healing AI Agent',
     eyebrow: 'AGENTIC AI / CLOUD ENGINEERING',
@@ -75,7 +90,7 @@ export const projects = [
     filter: 'cloud',
   },
   {
-    number: '05',
+    number: '06',
     id: 'warehouse',
     title: 'Warehouse & Supply Chain',
     eyebrow: 'FULL STACK / DATABASE ENGINEERING',
@@ -90,7 +105,7 @@ export const projects = [
     filter: 'fullstack',
   },
   {
-    number: '06',
+    number: '07',
     id: 'bhoomiseva',
     title: 'BhoomiSeva',
     eyebrow: 'FULL-STACK / CIVIC TECH',
@@ -105,7 +120,7 @@ export const projects = [
     filter: 'fullstack',
   },
   {
-    number: '07',
+    number: '08',
     id: 'nids',
     title: 'Network Intrusion Detection',
     eyebrow: 'CYBERSECURITY / MACHINE LEARNING',

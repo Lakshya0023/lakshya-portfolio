@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity, ArrowDownRight, Cpu, ShieldCheck, Zap, Box, MapPin, TerminalSquare, Wrench, Package, Truck, AlertTriangle, CheckCircle2, ShieldAlert, GitBranch, Lock } from 'lucide-react'
+import { Activity, ArrowDownRight, Cpu, ShieldCheck, Zap, Box, MapPin, TerminalSquare, Wrench, Package, Truck, AlertTriangle, CheckCircle2, ShieldAlert, GitBranch, Lock, EyeOff, Link2 } from 'lucide-react'
 
 export function ProjectVisual({ id }) {
   switch (id) {
@@ -10,6 +10,7 @@ export function ProjectVisual({ id }) {
     case 'bhoomiseva': return <BhoomiVisual />
     case 'nids': return <NidsVisual />
     case 'patchpilot': return <PatchPilotVisual />
+    case 'kavach': return <KavachVisual />
     default: return null
   }
 }
@@ -120,5 +121,19 @@ function PatchPilotVisual() {
     <div className="pp-severity">{severity.map(([label, count, color, width]) => <div key={label} style={{'--sev': color, '--w': width + '%'}}><small>{label}</small><strong style={{color}}>{String(count).padStart(2, '0')}</strong><i/></div>)}</div>
     <div className="pp-findings">{findings.map(([sev, score, color, title, location, id]) => <div key={id} className="pp-row" style={{'--sev': color}}><span className="pp-badge">{sev}</span><b>{score}</b><span className="pp-title">{title}<small>{location}</small></span><code>{id}</code></div>)}</div>
     <div className="pp-footer"><span><Lock size={12}/> RBAC · ROW LEVEL SECURITY · AUDIT LOG</span><span>ILLUSTRATIVE UI</span></div>
+  </div>
+}
+
+function KavachVisual() {
+  const hashes = ['4e9b', '4611', 'c07d', '9af2']
+  return <div className="visual-screen visual-kavach">
+    <VisualTopline name="KAVACH AI / PRIVACY GATEWAY" icon={EyeOff}/>
+    <div className="kv-flow">
+      <div className="kv-step kv-wrote"><small>YOU WROTE</small><p>Remind <mark>Rahul Verma</mark> at <mark>rahul.verma@example.com</mark>.<span className="kv-more"> My phone is <mark>98765 43210</mark>.</span></p></div>
+      <div className="kv-step kv-saw"><small>THE LLM SAW</small><p>Remind <mark>[PERSON_1]</mark> at <mark>[EMAIL_1]</mark>.<span className="kv-more"> My phone is <mark>[PHONE_1]</mark>.</span></p></div>
+      <div className="kv-step kv-reply"><small>REPLY, WITH YOUR VALUES PUT BACK</small><p>Hi <mark>Rahul Verma</mark>, just a quick reminder.<span className="kv-more"> Call me on <mark>98765 43210</mark>.</span></p></div>
+    </div>
+    <div className="kv-chain"><span><Link2 size={12}/> AUDIT CHAIN</span>{hashes.map(hash => <code key={hash}>{hash}…</code>)}<b>INTACT ✓</b></div>
+    <div className="kv-footer"><span><Lock size={12}/> ENCRYPTED VAULT · IN MEMORY ONLY</span><span>ILLUSTRATIVE UI</span></div>
   </div>
 }

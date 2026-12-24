@@ -160,8 +160,9 @@ function spotlight(event) {
   event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
 }
 
-function ProjectCard({ project, index, featured = false }) {
-  return <Reveal className={'project-card project-'+project.id+(featured ? ' project-featured' : '')} delay={featured ? 0 : index%2 * 0.08}><article id={'project-'+project.id} onPointerMove={spotlight}>
+// `wide` uses the full-width layout; `featured` also adds the "latest build" badge.
+function ProjectCard({ project, index, featured = false, wide = featured }) {
+  return <Reveal className={'project-card project-'+project.id+(wide ? ' project-wide' : '')+(featured ? ' project-featured' : '')} delay={wide ? 0 : index%2 * 0.08}><article id={'project-'+project.id} onPointerMove={spotlight}>
     <div className="project-illustration"><ProjectVisual id={project.id}/><span className="project-category">{project.category}</span><span className="project-index">{project.number} / {String(projects.length).padStart(2, '0')}</span></div>
     <div className="project-info"><div className="project-eyebrow"><span className="small-dot" style={{background:project.accent}}/>{project.eyebrow}{featured && <span className="featured-badge">LATEST BUILD</span>}</div><h3>{project.title}</h3><p className="project-tagline">{project.tagline}</p><p className="project-description">{project.description}</p><div className="project-stack">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div><div className="project-actions"><span className="project-stat"><span>✳</span> {project.stat}</span><div className="project-links">{project.live&&<a className="project-btn project-btn-live" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the ${project.title} live demo`}><span className="live-dot"/>Live demo<ArrowUpRight size={14}/></a>}{project.github?<a className="project-btn" href={project.github} target="_blank" rel="noreferrer" aria-label={`View the ${project.title} source code on GitHub`}><Github size={14}/>Code</a>:<span className="not-public">REPO COMING SOON</span>}</div></div></div>
   </article></Reveal>
@@ -170,6 +171,9 @@ function ProjectCard({ project, index, featured = false }) {
 function Projects() {
   const [activeFilter, setActiveFilter] = useState('all')
   const visibleProjects = activeFilter === 'all' ? projects : projects.filter(project => project.filter === activeFilter)
+  const hasFeatured = activeFilter === 'all' && visibleProjects.some(p => p.featured)
+  // Two columns: when the cards below the featured one are an odd number, the last goes full width.
+  const oddOneOut = (visibleProjects.length - (hasFeatured ? 1 : 0)) % 2 === 1
   return <section id="projects" className="projects section-pad"><div className="container">
     <SectionIntro number="02" overline="SELECTED WORK" title={<>Proof of <span className="serif-accent">building.</span></>} detail="Real systems, prototypes, and hackathon builds — from AI and cloud to secure software."/>
     <div className="projects-intro"><span>PROJECT LIBRARY <span className="project-counter">({String(projects.length).padStart(2, '0')})</span></span><span>2026 EDITION <ArrowDownRight size={15}/></span></div>
@@ -177,7 +181,7 @@ function Projects() {
       <div className="project-filters">{projectFilters.map(filter => <button key={filter.id} className={'project-filter ' + (activeFilter === filter.id ? 'is-active' : '')} aria-pressed={activeFilter === filter.id} onClick={()=>setActiveFilter(filter.id)}>{filter.label}<span>{String(filter.id === 'all' ? projects.length : projects.filter(p=>p.filter===filter.id).length).padStart(2, '0')}</span></button>)}</div>
       <span className="filter-count" aria-live="polite">SHOWING {String(visibleProjects.length).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span>
     </div>
-    <div className="project-grid" aria-live="polite">{visibleProjects.map((p,i)=><ProjectCard key={p.id} project={p} index={i} featured={activeFilter === 'all' && Boolean(p.featured)}/>)}</div>
+    <div className="project-grid" aria-live="polite">{visibleProjects.map((p,i)=><ProjectCard key={p.id} project={p} index={i} featured={hasFeatured && Boolean(p.featured)} wide={(hasFeatured && Boolean(p.featured)) || (oddOneOut && i === visibleProjects.length - 1)}/>)}</div>
     <Reveal className="projects-end"><p>FROM EXPERIMENTS TO SYSTEMS — ALWAYS BUILDING WHAT'S NEXT.</p><a href={personal.github} target="_blank" rel="noreferrer">EXPLORE MY GITHUB REPOSITORIES <ArrowUpRight size={18}/></a></Reveal>
   </div></section>
 }
