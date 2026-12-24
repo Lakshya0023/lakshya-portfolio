@@ -80,7 +80,7 @@ class WorldErrorBoundary extends React.Component {
 }
 
 function Hero({ exploring, onExplore, onCloseExplore, onProject }) {
-  return <section id="home" className="hero">
+  return <section id="home" className={'hero' + (exploring ? ' hero-exploring' : '')}>
     <div className="hero-grid-overlay" aria-hidden="true" />
     <div className="hero-orbit hero-orbit-a" aria-hidden="true"/><div className="hero-orbit hero-orbit-b" aria-hidden="true"/>
     <div className="hero-layout container">

@@ -196,7 +196,8 @@ function City({ explore, onProject }) {
     {explore && landmarks.map((item) => <group key={item.id} position={item.position}>
       <mesh position={[0, -1.62, 0]}><cylinderGeometry args={[0.8, 0.8, 0.07, 20]}/><meshStandardMaterial color={item.color} emissive={item.color} emissiveIntensity={0.2}/></mesh>
       <mesh position={[0, -0.9, 0]}><cylinderGeometry args={[0.035, 0.035, 1.55, 8]}/><meshStandardMaterial color={item.color}/></mesh>
-      <Html transform={false} center distanceFactor={11}>
+      {/* Above the canvas (2) and vignette (3), below the HUD (10), so labels never cover its buttons */}
+      <Html transform={false} center distanceFactor={11} zIndexRange={[9, 4]}>
         <button className="world-marker" style={{'--pin':item.color}} onClick={(event)=>{event.stopPropagation();onProject(item.id)}}>
           <span className="marker-light" />
           <span className="marker-text"><strong>{item.label}</strong><small>{item.sub}</small></span>

@@ -200,3 +200,6 @@
 
 /* Phones: keep the 3D world's destination list below the exit button, however many projects there are */
 @media(max-width:620px){.hud-chapters{gap:0;max-height:270px;overflow-y:auto}.hud-chapters button{padding:5px 3px}}
+
+/* While the 3D world is open, lift the hero above the fixed header (z-index 100) so EXIT WORLD can be clicked */
+.hero-exploring{z-index:150}
