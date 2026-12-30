@@ -203,3 +203,14 @@
 
 /* While the 3D world is open, lift the hero above the fixed header (z-index 100) so EXIT WORLD can be clicked */
 .hero-exploring{z-index:150}
+
+/* On small screens the 3D panel follows the hero text, so longer text can never slide under it */
+@media (max-width:830px){
+  .hero{--world-height:465px;min-height:0;padding-bottom:100px}
+  .hero-exploring{padding-bottom:calc(var(--world-height) + 136px)} /* keeps the page height while the panel is full screen */
+  .world-shell{position:relative;top:auto;margin:36px 0 0 auto;height:var(--world-height)}
+}
+@media (max-width:620px){.hero{--world-height:364px}}
+
+/* Full screen has to win over the panel sizes set in the media queries above */
+.world-shell.world-shell-expanded{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;border-radius:0}
