@@ -1,6 +1,8 @@
 # Lakshya Gupta — Interactive Portfolio
 
-An animated, responsive developer portfolio featuring an explorable **3D city world**, project showcases, skills, achievements, and contact information. Inspired by the video reference supplied by Lakshya.
+**Live site: [lakshya-portfolio-two-psi.vercel.app](https://lakshya-portfolio-two-psi.vercel.app)**
+
+An animated, responsive developer portfolio featuring an explorable **3D city world**, project showcases, skills, achievements, and contact information.
 
 ## What is included
 
@@ -10,22 +12,20 @@ An animated, responsive developer portfolio featuring an explorable **3D city wo
 - Eight project dashboard illustrations: Kavach AI, PatchPilot, GridSense, AI Maintenance Copilot, Kubernetes Auto-Healing, Warehouse & Supply Chain, BhoomiSeva, and NIDS
 - Responsive design, mobile movement controls, keyboard navigation and motion-reduction support
 - Resume PDF in `public/`
-- GitHub Pages deployment workflow (`.github/workflows/deploy.yml`)
+- Automatic deployment to Vercel on every push to `main`
 
-## Run locally on your Mac (VS Code)
+## Run locally
 
 Install **Node.js 20 or later** first from https://nodejs.org/ . You need an internet connection the first time, for installing the packages.
 
-1. Unzip the download. Open the **`lakshya-portfolio`** folder in Visual Studio Code.
-2. Open **Terminal → New Terminal**.
-3. Run these commands:
-
 ```bash
+git clone https://github.com/Lakshya0023/lakshya-portfolio.git
+cd lakshya-portfolio
 npm install
 npm run dev
 ```
 
-4. Open the local link shown in the terminal (normally `http://localhost:5173/`).
+Then open the local link shown in the terminal (normally `http://localhost:5173/`).
 
 **To stop** the local server press `Control + C` in Terminal.
 
@@ -42,9 +42,12 @@ npm run dev
 - `src/App.jsx`: section content, layouts, and interactions.
 - `src/styles.css`: typography, colors, breakpoints, and animations.
 - `src/World.jsx`: 3D scene and controls.
+- `src/ProjectVisuals.jsx`: the illustration on each project card.
 - `public/Lakshya_Gupta_Resume.pdf`: replace with an updated resume PDF when needed.
 
-**Note:** The profile README and empty `DATABASE_PROJECT` repository are not shown as standalone build cards. The sample project charts/screens in the portfolio are *illustrative visual designs*, not real-time connections to your projects. Review metrics/claims in the content before publishing.
+See [UPDATE_GUIDE.md](UPDATE_GUIDE.md) for step-by-step instructions, such as adding a project.
+
+**Note:** the charts and screens on the project cards are illustrative designs, not live data from the projects.
 
 ## Build the production version
 
@@ -55,25 +58,11 @@ npm run preview
 
 `dist/` contains the generated static site.
 
-## Free deployment with GitHub Pages
+## Deployment
 
-1. Create a **new GitHub repository**, for example `lakshya-portfolio` (do not overwrite existing project repositories).
-2. Push this folder to the new repo:
+The site is hosted on **Vercel**, which builds and publishes every push to `main`. It uses Vercel's standard Vite settings: build command `npm run build`, output directory `dist`, no environment variables.
 
-```bash
-git init
-git add .
-git commit -m "Launch interactive portfolio"
-git branch -M main
-git remote add origin https://github.com/Lakshya0023/lakshya-portfolio.git
-git push -u origin main
-```
-
-3. In GitHub, open **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-4. The included workflow will build and deploy the site after pushing to `main`.
-5. Open the deployment URL shown in GitHub Pages (typically `https://lakshya0023.github.io/lakshya-portfolio/`). The example URL will work only after you create and successfully deploy the repo.
-
-For Vercel, import your new GitHub repository and accept the Vite settings: **Build command** `npm run build`, **Output directory** `dist`.
+A GitHub Pages workflow (`.github/workflows/deploy.yml`) also runs on pushes to `main` and publishes a copy to the site's original address, https://lakshya0023.github.io/lakshya-portfolio/, so older links keep working.
 
 ## Quality / performance
 
