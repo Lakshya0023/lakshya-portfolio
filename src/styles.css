@@ -109,6 +109,33 @@
 @container kavach (max-height:260px){.kv-flow{gap:5px;margin:6px 0}.kv-step{padding:3px 9px 5px}.kv-step p{margin-top:0}}
 @container kavach (max-width:300px){.kv-step p{font-size:10px}.kv-saw mark{font-size:9px}.kv-footer>span:last-child{display:none}}
 
+/* AI Campaign Planner budget split illustration */
+.visual-campaigns{container:campaigns/size;background:radial-gradient(circle at 82% 14%,#5d2f57,#231a2b 64%);color:#f8e9f4;display:flex;flex-direction:column}
+.visual-campaigns .visual-topline{color:#f0c3e3}
+.cp-request{margin-top:13px;border:1px solid #ffffff14;border-left:2px solid #f2a5dc;background:#ffffff0a;border-radius:5px;padding:9px 12px 10px}
+.cp-request small{font:500 8px var(--mono);letter-spacing:.09em;color:#cfa9c5}
+.cp-request p{margin:5px 0 0;font:500 13px/1.5 var(--body);color:#fdf3fa}
+.cp-request mark{background:#7d3a7080;color:#ffc4ec;border-radius:3px;padding:1px 5px}
+.cp-ads{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;margin:10px 0;min-height:0}
+.cp-ad{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:12px;font:500 9px var(--mono);white-space:nowrap}
+.cp-ad>span{display:flex;align-items:baseline;gap:8px;color:#fdeef8}
+.cp-ad small{font:500 7px var(--mono);letter-spacing:.06em;color:#c19fb8}
+.cp-ad>i{position:relative;height:9px;border-radius:3px;background:#ffffff12;overflow:hidden}
+.cp-ad>i:before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:linear-gradient(90deg,#c678b4,#f8b8e5)}
+.cp-ad b{font:600 13px var(--display);text-align:right;color:#fff}
+.cp-ad.is-held>span,.cp-ad.is-held small{color:#a888a0}
+.cp-ad.is-held b{font:500 8px var(--mono);letter-spacing:.06em;color:#e0b98a}
+.cp-checks{display:flex;align-items:center;gap:7px;font:500 8px var(--mono);letter-spacing:.06em;color:#cfa9c5;white-space:nowrap}
+.cp-checks code{font:500 8px var(--mono);color:#f3dcec;border:1px solid #ffffff22;border-radius:3px;padding:3px 6px}
+.cp-checks b{margin-left:auto;font-weight:500;color:#a5edbb}
+.cp-footer{display:flex;justify-content:space-between;gap:9px;padding-top:10px;font:500 8px var(--mono);color:#b895ae;white-space:nowrap}
+.cp-footer>span{display:flex;align-items:center;gap:7px}
+/* Short or narrow cards: tighten the rows, then drop the plan check so nothing overlaps */
+@container campaigns (max-height:350px){.cp-request{margin-top:9px;padding:6px 10px 7px}.cp-request p{margin-top:2px;font-size:12px}.cp-ads{margin:7px 0}.cp-ad>i{height:7px}}
+@container campaigns (max-height:260px){.cp-checks{display:none}.cp-ads{gap:3px;margin:5px 0}.cp-footer{padding-top:0}}
+@container campaigns (max-width:360px){.cp-checks code:nth-of-type(3){display:none}}
+@container campaigns (max-width:300px){.cp-ad{grid-template-columns:84px minmax(0,1fr) 36px;gap:8px}.cp-footer>span:last-child{display:none}}
+
 /* ---------- Polish pass: nav, quick menu, stats, featured project, buttons ---------- */
 .nav-links>a{position:relative}.nav-links>a.is-active{color:#000}
 .nav-links>a.is-active:after{content:'';position:absolute;left:50%;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#91ba3f;transform:translateX(-50%)}
@@ -214,3 +241,139 @@
 
 /* Full screen has to win over the panel sizes set in the media queries above */
 .world-shell.world-shell-expanded{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;border-radius:0}
+
+/* ---------- Readability and layout pass ---------- */
+/* Logo: keep the lime dot next to the letter, inside the square */
+.brand-mark{display:flex;align-items:center;justify-content:center;letter-spacing:-1px}
+
+/* Small grey text: dark enough to read (at least 4.5:1 on every section background) */
+.impact-index,.filter-count,.project-counter,.project-eyebrow,.projects-end p,.about-facts span,.about-photo-caption,.hero-bottom,.hero-social>span:first-child,.skills-left>p,.skill-row-title>span,.project-description,.not-public{color:#5c625a}
+.hero-visual-note{color:#3b2d47}
+.achievement-item .achievement-top>span,.achievement-item .achievement-bottom span{color:#626276}
+.achievement-item .achievement-rank small{color:#7157a8}
+.cmdk-group,.cmdk-item small,.cmdk-foot,.cmdk-empty{color:#626a5f}
+
+/* Small labels: one step larger */
+.mini-label,.projects-intro,.project-eyebrow,.project-filter,.filter-count,.projects-end,.about-facts span,.hero-bottom,.hero-social>span:first-child,.project-stack span,.contact-top{font-size:11px}
+.impact-index,.about-photo-caption,.hero-visual-note,.project-index,.status-pill,.footer-bottom,.journey-band>div:nth-child(2)>span,.achievement-item .achievement-top>span{font-size:10.5px}
+.project-filter span,.featured-badge{font-size:10px}
+.project-filter span{opacity:.8}
+.nav-links{font-size:12.5px}
+.btn{font-size:12px}
+.project-description{font-size:14px;line-height:1.7}
+.achievement-item .achievement-bottom span,.journey-band p{font-size:13px}
+
+/* Hero: more room between the menu, the badge and the bottom line */
+@media(min-width:831px){.hero-overline{margin:24px 0 12px}.hero-description{margin:24px 0}.hero-social{margin-top:26px}}
+
+/* Green strip: equal spacing on every item, so the loop has no jump or gap */
+.ticker-track{gap:0;animation-duration:90s}
+.ticker-track>span{padding-right:57px}
+
+/* Project cards: number sits above the picture frame, tags and buttons line up along the bottom of each row */
+.project-index{top:0;right:28px;line-height:27px}
+.project-wide .project-index{right:35px;line-height:34px}
+.project-card:not(.project-wide) article{display:flex;flex-direction:column}
+.project-card:not(.project-wide) .project-info{flex:1;display:flex;flex-direction:column}
+.project-card:not(.project-wide) .project-stack{margin-top:auto}
+.project-description{min-height:0}
+
+/* The picture opens the demo (or the code). The buttons below do the same for keyboard and screen readers. */
+.project-open{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#14181459;opacity:0;transition:opacity .25s}
+.project-open span{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:100px;background:var(--lime);color:#1c2716;font:500 12px var(--mono);letter-spacing:.04em;transform:translateY(8px);transition:transform .25s}
+@media(hover:hover){.project-open:hover{opacity:1}.project-open:hover span{transform:none}}
+
+.skill-row-title small{font:500 11px var(--mono);color:#5c625a}
+
+/* Illustrations: adapt to the size of the card, so nothing is cut off or overlaps on phones and tablets */
+.visual-maintenance{container:maintenance/size}
+.visual-warehouse{container:warehouse/size}
+.visual-kube{container:kube/size;display:flex;flex-direction:column}
+.kube-cluster{flex-shrink:0}
+.visual-bhoomi{container:bhoomi/size}
+.visual-patchpilot{container:patchpilot/size}
+.maintenance-body{grid-template-rows:minmax(0,1fr)}
+.warehouse-data{grid-template-rows:minmax(0,1fr)}
+.warehouse-chart{padding-bottom:21px}
+@container maintenance (max-height:300px){
+  .maintenance-heading{margin-top:8px}
+  .maintenance-heading>div:first-child small,.machine-caption small{display:none}
+  .maintenance-risk{padding:5px 9px;gap:2px}
+  .maintenance-risk strong{font-size:13px}
+  .maintenance-body{margin-top:8px}
+  .maintenance-machine{min-height:0}
+  .machine-core{width:54px;height:54px;border-radius:14px;margin-bottom:26px}
+  .machine-core svg{width:32px}
+  .maintenance-diagnostics{padding:8px;gap:5px}
+  .diagnostic-chart{height:auto;flex:1;min-height:20px}
+  .maintenance-diagnostics>strong{margin-bottom:0}
+  .diagnostic-line{padding-top:5px}
+  .maintenance-footer{margin-top:8px}
+}
+@container warehouse (max-height:300px){
+  .warehouse-heading{margin:8px 0 7px}
+  .warehouse-live{padding:6px}
+  .warehouse-kpis>div{padding:6px 8px;gap:3px}
+  .warehouse-kpis span,.warehouse-chart-heading span,.warehouse-pipeline>small{display:none}
+  .warehouse-data{margin-top:7px;min-height:0}
+  .warehouse-chart,.warehouse-pipeline{padding:8px}
+  .warehouse-chart{padding-bottom:19px}
+  .warehouse-pipeline{gap:0}
+  .warehouse-pipeline>div{margin:auto 0}
+  .warehouse-bars{height:0;min-height:0;margin-top:7px}
+  .warehouse-footer{margin-top:8px}
+}
+@container kube (max-height:300px){
+  .kube-banner{margin-top:8px;padding:6px 10px}
+  .kube-cluster{flex:1;height:auto;min-height:0;margin:6px 0}
+  .main-cluster{padding:8px 11px;gap:3px;white-space:nowrap}
+  .main-cluster svg{width:22px;height:22px}
+  .cluster-children{gap:4px}
+  .cluster-children span{padding:3px 7px}
+  .cluster-children svg{width:14px;height:14px}
+  .kube-logs{padding-top:8px;gap:3px;font-size:8.5px}
+}
+@container bhoomi (max-height:300px){
+  .bhoomi-stat{margin-top:8px;gap:2px}
+  .bhoomi-stat small{display:none}
+  .bhoomi-stat strong{font-size:20px}
+  .bhoomi-map{height:66%}
+  .bhoomi-tooltip{padding:8px;gap:4px;right:10px;bottom:10px}
+}
+@container patchpilot (max-height:320px){.pp-row:nth-child(3){display:none}}
+@container patchpilot (max-height:260px){
+  .pp-scan{margin-top:7px;padding:5px 9px}
+  .pp-severity,.pp-findings{margin-top:7px}
+  .pp-severity>div{padding:5px 8px;gap:3px}
+  .pp-findings{gap:4px}
+  .pp-row{padding:3px 8px}
+}
+@container patchpilot (max-width:330px){.pp-scan>span:first-child,.pp-footer>span:last-child{display:none}}
+
+@media(max-width:1100px){.project-card:not(.project-wide) .project-index{right:20px;line-height:19px}}
+@media(max-width:980px){.nav-links{gap:14px;font-size:11.5px}}
+@media(max-width:830px){
+  .nav-links{gap:0;font-size:14px}
+  .project-wide .project-illustration{aspect-ratio:1.6}
+  .project-wide .project-index{right:20px;line-height:19px}
+}
+@media(max-width:620px){
+  .nav-world{font-size:11px;white-space:nowrap}
+  .status-pill,.hero-bottom,.projects-end,.footer-bottom,.footer-top p{font-size:10px}
+  .hero-description,.contact-bottom p,.section-title-row p{font-size:14.5px}
+  .hero-ctas .btn{font-size:11.5px}
+  .world-preview-label{font-size:9px}
+  .ticker-track>span{padding-right:30px}
+  .project-filter{font-size:10.5px}
+  .project-illustration,.project-wide .project-illustration{aspect-ratio:1.2}
+  .project-index,.project-wide .project-index,.project-card:not(.project-wide) .project-index{right:19px;line-height:18px}
+  .project-links a.project-btn{font-size:10.5px}
+  .impact-item small{font-size:12px}
+  .achievement-item .achievement-rank small{font-size:10px}
+  .achievement-item .achievement-bottom span{font-size:12px}
+  .copy-email{font-size:11.5px}
+  .contact-top>.mini-label{display:inline-flex}
+  .hud-chapters{min-width:172px;max-height:min(320px,44dvh)}
+  .hud-chapters button{font-size:9.5px}
+}
+@media(max-width:430px){.nav-world-long{display:none}.impact-label{font-size:14px}}

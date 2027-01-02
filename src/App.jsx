@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronRight, Code2, Command, Download, ExternalLink, Github, Globe, Linkedin, Mail, MapPin, Menu, MousePointer2, MoveUpRight, Play, Search, Send, Shield, Sparkles, Terminal, Trophy, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, Code2, Command, Download, ExternalLink, Github, Globe, Linkedin, Mail, MapPin, Menu, MousePointer2, MoveUpRight, Play, Search, Send, Shield, Sparkles, Terminal, Trophy, X } from 'lucide-react'
 import { ProjectVisual } from './ProjectVisuals.jsx'
 import { personal, projects, projectFilters, highlights, skillGroups } from './data.js'
 
@@ -9,7 +9,7 @@ import { personal, projects, projectFilters, highlights, skillGroups } from './d
 const World = React.lazy(() => import('./World.jsx'))
 
 const easing = [0.22, 1, 0.36, 1]
-const sectionLinks = [['About', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Achievements', '#achievements']]
+const sectionLinks = [['About', '#about'], ['Projects', '#projects'], ['Skills', '#skills'], ['Achievements', '#achievements'], ['Contact', '#contact']]
 
 function Reveal({ children, delay = 0, className = '' }) {
   const reduceMotion = useReducedMotion()
@@ -52,9 +52,8 @@ function Navbar({ onExplore, onPalette }) {
       <nav className={'nav-links ' + (menu ? 'is-open' : '')} aria-label="Main navigation">
         {sectionLinks.map(([label, href]) => { const current = activeSection === href.slice(1); return <a key={label} href={href} className={current ? 'is-active' : ''} aria-current={current ? 'true' : undefined} onClick={() => setMenu(false)}>{label}</a> })}
         <a className="mobile-contact" href={personal.resume} download onClick={() => setMenu(false)}>Download resume ↓</a>
-        <a className="mobile-contact" href="#contact" onClick={() => setMenu(false)}>Get in touch ↗</a>
       </nav>
-      <div className="nav-actions"><button className="nav-cmdk" onClick={() => { setMenu(false); onPalette() }} aria-label="Open quick menu (Command K)" title="Quick menu (⌘K)"><Search size={14}/><kbd>⌘K</kbd></button><a className="nav-resume" href={personal.resume} download><Download size={14}/> Resume</a><button className="nav-world" onClick={() => { setMenu(false); onExplore() }}><span className="pulse-dot"/> Explore 3D world <ArrowUpRight size={15}/></button><button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={22}/> : <Menu size={22}/>}</button></div>
+      <div className="nav-actions"><button className="nav-cmdk" onClick={() => { setMenu(false); onPalette() }} aria-label="Open quick menu (Command K)" title="Quick menu (⌘K)"><Search size={14}/><kbd>⌘K</kbd></button><a className="nav-resume" href={personal.resume} download><Download size={14}/> Resume</a><button className="nav-world" onClick={() => { setMenu(false); onExplore() }}><span className="pulse-dot"/> <span><span className="nav-world-long">Explore </span>3D world</span> <ArrowUpRight size={15}/></button><button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={22}/> : <Menu size={22}/>}</button></div>
     </div>
   </header>
 }
@@ -109,7 +108,9 @@ function Hero({ exploring, onExplore, onCloseExplore, onProject }) {
 
 function Ticker() {
   const list = ['SOLVING REAL PROBLEMS', 'BUILDING WITH PURPOSE', 'THINKING IN SYSTEMS', 'ALWAYS CURIOUS']
-  return <div className="ticker" aria-label="Solving real problems, building with purpose, thinking in systems, always curious"><div className="ticker-track">{[...list,...list].map((text,i)=><span key={i}>{text}<i>✳</i></span>)}</div></div>
+  // Six copies: the strip slides by half its width, so each half must be wider than any screen.
+  const items = Array.from({ length: 6 }, () => list).flat()
+  return <div className="ticker" role="img" aria-label="Solving real problems, building with purpose, thinking in systems, always curious"><div className="ticker-track" aria-hidden="true">{items.map((text,i)=><span key={i}>{text}<i>✳</i></span>)}</div></div>
 }
 
 function CountUp({ to }) {
@@ -163,7 +164,7 @@ function spotlight(event) {
 // `wide` uses the full-width layout; `featured` also adds the "latest build" badge.
 function ProjectCard({ project, index, featured = false, wide = featured }) {
   return <Reveal className={'project-card project-'+project.id+(wide ? ' project-wide' : '')+(featured ? ' project-featured' : '')} delay={wide ? 0 : index%2 * 0.08}><article id={'project-'+project.id} onPointerMove={spotlight}>
-    <div className="project-illustration"><ProjectVisual id={project.id}/><span className="project-category">{project.category}</span><span className="project-index">{project.number} / {String(projects.length).padStart(2, '0')}</span></div>
+    <div className="project-illustration"><ProjectVisual id={project.id}/>{(project.live || project.github) && <a className="project-open" href={project.live || project.github} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true"><span>{project.live ? 'OPEN LIVE DEMO' : 'VIEW THE CODE'} <ArrowUpRight size={15}/></span></a>}<span className="project-category">{project.category}</span><span className="project-index">{project.number} / {String(projects.length).padStart(2, '0')}</span></div>
     <div className="project-info"><div className="project-eyebrow"><span className="small-dot" style={{background:project.accent}}/>{project.eyebrow}{featured && <span className="featured-badge">LATEST BUILD</span>}</div><h3>{project.title}</h3><p className="project-tagline">{project.tagline}</p><p className="project-description">{project.description}</p><div className="project-stack">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div><div className="project-actions"><span className="project-stat"><span>✳</span> {project.stat}</span><div className="project-links">{project.live&&<a className="project-btn project-btn-live" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the ${project.title} live demo`}><span className="live-dot"/>Live demo<ArrowUpRight size={14}/></a>}{project.github?<a className="project-btn" href={project.github} target="_blank" rel="noreferrer" aria-label={`View the ${project.title} source code on GitHub`}><Github size={14}/>Code</a>:<span className="not-public">REPO COMING SOON</span>}</div></div></div>
   </article></Reveal>
 }
@@ -176,7 +177,7 @@ function Projects() {
   const oddOneOut = (visibleProjects.length - (hasFeatured ? 1 : 0)) % 2 === 1
   return <section id="projects" className="projects section-pad"><div className="container">
     <SectionIntro number="02" overline="SELECTED WORK" title={<>Proof of <span className="serif-accent">building.</span></>} detail="Real systems, prototypes, and hackathon builds — from AI and cloud to secure software."/>
-    <div className="projects-intro"><span>PROJECT LIBRARY <span className="project-counter">({String(projects.length).padStart(2, '0')})</span></span><span>2026 EDITION <ArrowDownRight size={15}/></span></div>
+    <div className="projects-intro"><span>PROJECT LIBRARY <span className="project-counter">({String(projects.length).padStart(2, '0')})</span></span><span>2027 EDITION <ArrowDownRight size={15}/></span></div>
     <div className="project-filter-bar" aria-label="Filter projects by field">
       <div className="project-filters">{projectFilters.map(filter => <button key={filter.id} className={'project-filter ' + (activeFilter === filter.id ? 'is-active' : '')} aria-pressed={activeFilter === filter.id} onClick={()=>setActiveFilter(filter.id)}>{filter.label}<span>{String(filter.id === 'all' ? projects.length : projects.filter(p=>p.filter===filter.id).length).padStart(2, '0')}</span></button>)}</div>
       <span className="filter-count" aria-live="polite">SHOWING {String(visibleProjects.length).padStart(2,'0')} / {String(projects.length).padStart(2,'0')}</span>
@@ -188,7 +189,7 @@ function Projects() {
 
 function Skills() {
   return <section id="skills" className="skills section-pad container"><SectionIntro number="03" overline="THE TOOLKIT" title={<>Built to <span className="serif-accent">build.</span></>} detail="A toolkit that keeps growing with every new problem."/>
-    <div className="skills-layout"><Reveal className="skills-left"><span className="skills-main-icon"><Code2 size={31}/></span><h3>Always learning.<br/><em>Always shipping.</em></h3><p>Strong foundations, a curious mindset, and tools chosen to solve the problem—not just follow the trend.</p><div className="terminal-quote"><span><i/><i/><i/></span><code><span>$</span> whoami<br/><b>developer · problem solver · lifelong learner</b><br/><span>$</span> <span className="cursor">▋</span></code></div></Reveal><div className="skills-list">{skillGroups.map((skill,i)=><Reveal key={skill.name} delay={i*.06}><div className="skill-row"><div className="skill-row-title"><span>{skill.number}</span><h4>{skill.name}</h4><ChevronRight size={17}/></div><div className="skill-chips">{skill.items.map(item=><span key={item}>{item}</span>)}</div></div></Reveal>)}</div></div>
+    <div className="skills-layout"><Reveal className="skills-left"><span className="skills-main-icon"><Code2 size={31}/></span><h3>Always learning.<br/><em>Always shipping.</em></h3><p>Strong foundations, a curious mindset, and tools chosen to solve the problem—not just follow the trend.</p><div className="terminal-quote"><span><i/><i/><i/></span><code><span>$</span> whoami<br/><b>developer · problem solver · lifelong learner</b><br/><span>$</span> <span className="cursor">▋</span></code></div></Reveal><div className="skills-list">{skillGroups.map((skill,i)=><Reveal key={skill.name} delay={i*.06}><div className="skill-row"><div className="skill-row-title"><span>{skill.number}</span><h4>{skill.name}</h4><small>{skill.items.length} skills</small></div><div className="skill-chips">{skill.items.map(item=><span key={item}>{item}</span>)}</div></div></Reveal>)}</div></div>
   </section>
 }
 

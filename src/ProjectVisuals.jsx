@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity, ArrowDownRight, Cpu, ShieldCheck, Zap, Box, MapPin, TerminalSquare, Wrench, Package, Truck, AlertTriangle, CheckCircle2, ShieldAlert, GitBranch, Lock, EyeOff, Link2 } from 'lucide-react'
+import { Activity, ArrowDownRight, Cpu, ShieldCheck, Zap, Box, MapPin, TerminalSquare, Wrench, Package, Truck, AlertTriangle, CheckCircle2, ShieldAlert, GitBranch, Lock, EyeOff, Link2, Megaphone, Calculator } from 'lucide-react'
 
 export function ProjectVisual({ id }) {
   switch (id) {
@@ -11,6 +11,7 @@ export function ProjectVisual({ id }) {
     case 'nids': return <NidsVisual />
     case 'patchpilot': return <PatchPilotVisual />
     case 'kavach': return <KavachVisual />
+    case 'campaigns': return <CampaignVisual />
     default: return null
   }
 }
@@ -24,7 +25,7 @@ function GridSenseVisual() {
   const nodes = [[54,113],[108,70],[180,63],[235,112],[174,175],[86,182],[299,183],[298,47],[367,144],[381,69],[320,236],[405,227]]
   return <div className="visual-screen visual-grid">
     <VisualTopline name="GRID INTELLIGENCE / OVERVIEW" icon={Zap}/>
-    <div className="visual-kpis"><span><small>NODES ONLINE</small><strong>~22K</strong></span><span><small>SYSTEM RISK</small><strong>LOW <i className="visual-green-dot"/></strong></span><span><small>MODEL CONFIDENCE</small><strong>~98%</strong></span></div>
+    <div className="visual-kpis"><span><small>GRID ASSETS</small><strong>22.7K</strong></span><span><small>SYSTEM RISK</small><strong>LOW <i className="visual-green-dot"/></strong></span><span><small>MODEL ROC-AUC</small><strong>0.989</strong></span></div>
     <svg className="grid-network" viewBox="0 0 470 270" role="img" aria-label="Power grid topology diagram with connected nodes">
       <defs><linearGradient id="riskpath" x1="0%" x2="100%"><stop stopColor="#d5fc91"/><stop offset="100%" stopColor="#d5fc91" stopOpacity=".08"/></linearGradient></defs>
       <g stroke="#a8d486" strokeOpacity=".35" strokeWidth="1.5">{lines.map(([a,b],i)=><line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]}/>)}</g>
@@ -49,7 +50,7 @@ function BhoomiVisual() {
   return <div className="visual-screen visual-bhoomi">
     <VisualTopline name="BHOOMISEVA / LAND EXPLORER" icon={MapPin}/>
     <div className="bhoomi-stat"><span>Parcel Intelligence</span><strong>LAND RECORDS</strong><small>Explore, analyze, resolve.</small></div>
-    <svg viewBox="0 0 470 270" className="bhoomi-map" role="img" aria-label="Stylized cadastral map of land parcels">
+    <svg viewBox="0 0 470 270" preserveAspectRatio="xMidYMax slice" className="bhoomi-map" role="img" aria-label="Stylized cadastral map of land parcels">
       <defs><pattern id="mapdots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#da8e8e" opacity=".3"/></pattern></defs>
       <rect width="470" height="270" fill="url(#mapdots)"/>
       <g transform="rotate(-12 235 135)" stroke="#ffbaac" strokeWidth="2" strokeLinejoin="round">
@@ -77,9 +78,8 @@ function NidsVisual() {
       <path d="M116 120H354M235 1V239" stroke="#8ce4ef" strokeOpacity=".2" strokeDasharray="4 4"/>
       <path d="M235 120L252 1A120 120 0 0 1 345 165Z" fill="url(#scanbeam)" className="radar-sweep" style={{transformOrigin:'235px 120px'}}/>
       {blips.map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r={i%3===0?7:3} fill={i%3===0?'#f6a9aa':'#9ce5ea'} opacity={i%3===0?'.9':'.5'}/>{i%3===0&&<circle cx={x} cy={y} r="13" fill="none" stroke="#faa5a9" strokeDasharray="3 4" opacity=".7"/>}</g>)}
-      <text x="17" y="229" fill="#8bc5d0" fontSize="10" letterSpacing="2">TRAFFIC / SAMPLE DATA</text>
     </svg>
-    <div className="nids-status"><span><i/> ANOMALY DETECTION MODEL</span><span>192.168.1.x</span></div>
+    <div className="nids-status"><span><i/> ANOMALY DETECTION MODEL</span><span>SAMPLE DATA</span></div>
   </div>
 }
 
@@ -135,5 +135,17 @@ function KavachVisual() {
     </div>
     <div className="kv-chain"><span><Link2 size={12}/> AUDIT CHAIN</span>{hashes.map(hash => <code key={hash}>{hash}…</code>)}<b>INTACT ✓</b></div>
     <div className="kv-footer"><span><Lock size={12}/> ENCRYPTED VAULT · IN MEMORY ONLY</span><span>ILLUSTRATIVE UI</span></div>
+  </div>
+}
+
+function CampaignVisual() {
+  // Each ad and its share of the budget. A share of 0 means the agent held the ad back.
+  const ads = [['AD 01', 'VIDEO', 48], ['AD 02', 'IMAGE', 32], ['AD 03', 'A/B TEST', 20], ['AD 04', 'IMAGE', 0]]
+  return <div className="visual-screen visual-campaigns">
+    <VisualTopline name="CAMPAIGN PLANNER / BUDGET DECISION" icon={Megaphone}/>
+    <div className="cp-request"><small>BUDGET REQUEST</small><p>Where should the next <mark>$10,000</mark> go?</p></div>
+    <div className="cp-ads">{ads.map(([name, format, share]) => <div key={name} className={'cp-ad' + (share ? '' : ' is-held')}><span>{name}<small>{format}</small></span><i style={{'--w': share + '%'}}/><b>{share ? share + '%' : 'HOLD'}</b></div>)}</div>
+    <div className="cp-checks"><span>PLAN CHECK</span><code>BUDGET ✓</code><code>COST LIMIT ✓</code><code>RETURN RATE ✓</code><b>PASSED</b></div>
+    <div className="cp-footer"><span><Calculator size={12}/> EVERY FIGURE COMPUTED IN CODE</span><span>ILLUSTRATIVE UI</span></div>
   </div>
 }
