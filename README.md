@@ -9,7 +9,7 @@ An animated, responsive developer portfolio featuring an explorable **3D city wo
 - React 18 + Vite
 - Three.js via React Three Fiber and Drei (low-poly 3D city)
 - Framer Motion scroll/section animations
-- Eight project dashboard illustrations: Kavach AI, PatchPilot, GridSense, AI Maintenance Copilot, Kubernetes Auto-Healing, Warehouse & Supply Chain, BhoomiSeva, and NIDS
+- Nine project dashboard illustrations: Kavach AI, PatchPilot, GridSense, AI Maintenance Copilot, Kubernetes Auto-Healing, Warehouse & Supply Chain, BhoomiSeva, NIDS, and AI Campaign Planner
 - Responsive design, mobile movement controls, keyboard navigation and motion-reduction support
 - Resume PDF in `public/`
 - Automatic deployment to Vercel on every push to `main`

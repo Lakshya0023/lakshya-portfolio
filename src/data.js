@@ -20,7 +20,7 @@ export const projects = [
     title: 'Kavach AI',
     eyebrow: 'CYBERSECURITY / LLM PRIVACY',
     tagline: 'Use any LLM. Keep your data private.',
-    description: 'A privacy gateway for LLMs. It finds names, phone numbers, Aadhaar, PAN and card numbers in a prompt, swaps them for tokens before the AI sees it, restores them in the reply, and keeps a tamper-evident audit log.',
+    description: 'A privacy gateway for LLMs, now with a Chrome extension for ChatGPT. It finds names, phone numbers, Aadhaar, PAN and card numbers in a prompt, swaps them for tokens before the AI sees it, restores them in the reply, and keeps a tamper-evident audit log.',
     stack: ['Python', 'FastAPI', 'spaCy', 'Fernet', 'JavaScript'],
     github: 'https://github.com/Lakshya0023/KavachAI',
     live: 'https://kavachai-smoky.vercel.app/',
@@ -52,11 +52,11 @@ export const projects = [
     eyebrow: 'AI / GRAPH NEURAL NETWORKS',
     tagline: 'Predict the blackout before it happens.',
     description: 'A power-grid intelligence system using graph neural networks to model cascading failures, pinpoint high-risk assets, and explore prevention scenarios.',
-    stack: ['Python', 'PyTorch', 'GAT', 'FastAPI', 'React'],
+    stack: ['Python', 'PyTorch', 'GAT', 'FastAPI', 'Next.js'],
     github: 'https://github.com/Lakshya0023/GRIDSENSE',
     live: 'https://gridsense-ochre.vercel.app/',
     accent: '#d8fc86',
-    stat: '~22K grid assets analyzed',
+    stat: '22,753 grid assets · 0.989 ROC-AUC',
     category: 'AI / ML',
     filter: 'ai',
   },
@@ -81,7 +81,7 @@ export const projects = [
     eyebrow: 'AGENTIC AI / CLOUD ENGINEERING',
     tagline: 'When cloud systems break, the agent gets to work.',
     description: 'A policy-gated Kubernetes SRE agent that detects unhealthy workloads, analyzes logs and events, recommends fixes, and checks recovery.',
-    stack: ['Kubernetes', 'Python', 'LangGraph', 'Ollama', 'Docker'],
+    stack: ['Kubernetes', 'Python', 'Ollama', 'Mistral', 'kind'],
     github: 'https://github.com/Lakshya0023/KUBERNETES-AUTO-HEALING-AI-DEVOPS--AGENT',
     live: 'https://kubernetes-auto-healing-ai-devops-a.vercel.app/',
     accent: '#afa6ff',
@@ -111,7 +111,7 @@ export const projects = [
     eyebrow: 'FULL-STACK / CIVIC TECH',
     tagline: 'Land governance, made more accessible.',
     description: 'A digital land-registry platform with interactive parcel maps, grievance tracking, flexible CSV ingestion, and ML-powered land-value forecasts.',
-    stack: ['Flask', 'Python', 'SQLite', 'D3.js', 'scikit-learn'],
+    stack: ['Flask', 'Python', 'SQLite', 'Leaflet', 'scikit-learn'],
     github: 'https://github.com/Lakshya0023/DEBUGGERS_INNOHACK',
     live: 'https://debuggers-innohack.vercel.app/',
     accent: '#ffb39b',
@@ -134,6 +134,20 @@ export const projects = [
     category: 'SECURITY',
     filter: 'security',
   },
+  {
+    number: '09',
+    id: 'campaigns',
+    title: 'AI Campaign Planner',
+    eyebrow: 'AGENTIC AI / DECISION SYSTEMS',
+    tagline: 'The model judges. The code calculates.',
+    description: 'My HackerRank Orchestrate entry: an AI agent that decides which ads to fund, where to run them and how to split the budget. Gemini weighs the evidence, Python computes every figure, and a checker sends bad plans back for repair.',
+    stack: ['Python', 'Gemini', 'SQLite', 'PyAV', 'Pillow'],
+    github: 'https://github.com/Lakshya0023/HackerRank',
+    accent: '#f2a5dc',
+    stat: '500 requests · 30 campaigns',
+    category: 'AI / ML',
+    filter: 'ai',
+  },
 ]
 
 export const projectFilters = [
@@ -145,10 +159,11 @@ export const projectFilters = [
 ]
 
 export const skillGroups = [
-  { number: '01', name: 'Languages', items: ['Python', 'Java', 'C++', 'C', 'HTML', 'CSS', 'JavaScript'] },
-  { number: '02', name: 'AI & Engineering', items: ['PyTorch', 'XGBoost', 'Scikit-learn', 'LangGraph', 'FastAPI', 'React'] },
-  { number: '03', name: 'Cloud & Tools', items: ['Kubernetes', 'Docker', 'Prometheus', 'Grafana', 'Git & GitHub'] },
-  { number: '04', name: 'Data & Fundamentals', items: ['PostgreSQL', 'MySQL', 'SQLite', 'DSA', 'DBMS', 'Computer Networks'] },
+  { number: '01', name: 'Languages', items: ['Python', 'Java', 'C++', 'C', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'] },
+  { number: '02', name: 'AI & Engineering', items: ['PyTorch', 'XGBoost', 'Scikit-learn', 'LangGraph', 'Ollama', 'FastAPI', 'Next.js', 'React'] },
+  { number: '03', name: 'Security', items: ['Vulnerability Management', 'CVSS & CWE', 'CVE Scanning', 'RBAC', 'Row Level Security', 'PII Masking'] },
+  { number: '04', name: 'Cloud & Tools', items: ['Kubernetes', 'Docker', 'Prometheus', 'Grafana', 'Git & GitHub'] },
+  { number: '05', name: 'Data & Fundamentals', items: ['PostgreSQL', 'MySQL', 'SQLite', 'DSA', 'DBMS', 'Computer Networks'] },
 ]
 
 // `featured: true` shows a highlight as the wide card above the others. A featured highlight

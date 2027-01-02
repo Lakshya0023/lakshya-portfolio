@@ -25,6 +25,7 @@ const landmarks = [
   { id: 'warehouse', label: 'WAREHOUSE OS', sub: 'FULL STACK', color: '#8cdecd', position: [3.8, 2.2, 11] },
   { id: 'nids', label: 'NIDS', sub: 'SECURITY', color: '#8ce4ef', position: [3.8, 2.2, 19] },
   { id: 'patchpilot', label: 'PATCHPILOT', sub: 'SECURITY', color: '#ff9ca1', position: [-3.8, 2.2, 18] },
+  { id: 'campaigns', label: 'CAMPAIGN AI', sub: 'AI / ML', color: '#f2a5dc', position: [3.8, 2.2, -11.5] },
 ]
 
 function Building({ item, i }) {
